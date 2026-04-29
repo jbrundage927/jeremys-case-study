@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeremy Brundage — Product Marketing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1f3c;
+      --navy-mid: #162d54;
+      --navy-light: #1e3a6e;
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --gold-pale: #f5e9c8;
+      --cream: #faf8f3;
+      --text: #1a1a2e;
+      --text-muted: #5a5a7a;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      padding: 80px 40px 90px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -80px;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -60px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.1s;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 7vw, 72px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.25s;
+    }
+
+    .hero-name span {
+      color: var(--gold);
+    }
+
+    .hero-title {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.4s;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.62);
+      max-width: 620px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.55s;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 28px 0;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.48s;
+    }
+
+    /* ── CONTACT STRIP ── */
+    .contact-strip {
+      background: var(--gold);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .contact-strip a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity 0.2s;
+    }
+
+    .contact-strip a:hover { opacity: 0.7; }
+
+    .contact-strip .dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--navy);
+      opacity: 0.4;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 40px 120px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    /* ── CASE STUDY CARD ── */
+    .case-study {
+      background: var(--white);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 2px 32px rgba(13,31,60,0.08);
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.1s;
+    }
+
+    .cs-header {
+      background: var(--navy);
+      padding: 48px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cs-header::after {
+      content: 'PMM';
+      position: absolute;
+      right: -10px; top: -20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.04);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .cs-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.35);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    .cs-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .cs-subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+    }
+
+    /* ── METRICS ROW ── */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid #eee;
+    }
+
+    .metric {
+      padding: 32px 36px;
+      border-right: 1px solid #eee;
+      position: relative;
+    }
+
+    .metric:last-child { border-right: none; }
+
+    .metric-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric-value span {
+      color: var(--gold);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* ── BODY SECTIONS ── */
+    .cs-body {
+      padding: 52px 52px 56px;
+    }
+
+    .cs-section {
+      margin-bottom: 48px;
+    }
+
+    .cs-section:last-child { margin-bottom: 0; }
+
+    .cs-section-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cs-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #eee;
+    }
+
+    .cs-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .cs-section p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #3a3a5c;
+      margin-bottom: 14px;
+    }
+
+    .cs-section p:last-child { margin-bottom: 0; }
+
+    /* ── PROCESS STEPS ── */
+    .process-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .step {
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 20px 22px;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .step-number {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* ── OUTCOMES ── */
+    .outcomes-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .outcomes-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #3a3a5c;
+    }
+
+    .outcomes-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 9px;
+    }
+
+    /* ── SKILLS TAGS ── */
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 6px 14px;
+      border-radius: 2px;
+      background: var(--navy);
+      color: var(--gold-light);
+    }
+
+    .tag.alt {
+      background: var(--gold-pale);
+      color: var(--navy);
+    }
+
+    /* ── DELIVERABLE SECTION ── */
+    .deliverable {
+      margin-top: 64px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.2s;
+    }
+
+    .deliverable-intro {
+      background: var(--white);
+      border-radius: 2px 2px 0 0;
+      border-bottom: 1px solid #eee;
+      padding: 36px 52px;
+      box-shadow: 0 2px 32px rgba(13,31,60,0.08);
+    }
+
+    .deliverable-intro h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .deliverable-intro p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+
+    .deliverable-frame {
+      background: var(--white);
+      border-radius: 0 0 2px 2px;
+      box-shadow: 0 2px 32px rgba(13,31,60,0.08);
+      overflow: hidden;
+    }
+
+    .one-pager {
+      padding: 48px 52px;
+    }
+
+    .op-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 32px;
+    }
+
+    .op-logo span { color: var(--gold); }
+
+    .op-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .op-subhead {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .op-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .op-card {
+      background: var(--cream);
+      border-top: 3px solid var(--gold);
+      padding: 20px 22px;
+    }
+
+    .op-card-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .op-card p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #3a3a5c;
+    }
+
+    .op-divider {
+      height: 1px;
+      background: #eee;
+      margin: 28px 0;
+    }
+
+    .op-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .op-stat {
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--navy);
+    }
+
+    .op-stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .op-stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.4;
+    }
+
+    .op-footer-note {
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .deliverable-intro { padding: 28px 24px; }
+      .one-pager { padding: 32px 24px; }
+      .op-grid { grid-template-columns: 1fr; }
+      .op-bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero { padding: 60px 24px 70px; }
+      .contact-strip { padding: 14px 24px; gap: 16px; }
+      .main { padding: 52px 24px 80px; }
+      .cs-header { padding: 36px 28px; }
+      .cs-body { padding: 36px 28px 40px; }
+      .metrics-row { grid-template-columns: 1fr; }
+      .metric { border-right: none; border-bottom: 1px solid #eee; }
+      .metric:last-child { border-bottom: none; }
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Product Marketing Portfolio</p>
+      <h1 class="hero-name">Jeremy <span>Brundage</span></h1>
+      <p class="hero-title">Product Marketing Manager &nbsp;·&nbsp; Atlanta, GA</p>
+      <div class="hero-divider"></div>
+      <p class="hero-bio">
+        I help B2B companies turn complex products into clear, compelling stories that move deals forward. My work sits at the intersection of competitive intelligence, sales enablement, and go-to-market execution — built on a foundation of listening first, then positioning.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip">
+    <a href="mailto:jeremy.brundage927@gmail.com">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+      jeremy.brundage927@gmail.com
+    </a>
+    <span class="dot"></span>
+    <a href="https://www.linkedin.com/in/jeremybrundage/" target="_blank">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <p class="section-label">Featured Case Study</p>
+
+    <div class="case-study">
+
+      <!-- CARD HEADER -->
+      <div class="cs-header">
+        <div class="cs-tag">Competitive Positioning &nbsp;·&nbsp; Sales Enablement</div>
+        <h2 class="cs-title">Repositioning a Mature Product<br>in a Crowded Market</h2>
+        <p class="cs-subtitle">REN &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; Financial Services SaaS</p>
+      </div>
+
+      <!-- METRICS -->
+      <div class="metrics-row">
+        <div class="metric">
+          <div class="metric-value"><span>↑</span> Win Rate</div>
+          <div class="metric-label">Directional improvement in competitive deals following repositioning and enablement rollout</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">4<span>+</span></div>
+          <div class="metric-label">Department directors interviewed as primary research sources for win/loss intelligence</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value"><span>∅</span> Gap</div>
+          <div class="metric-label">Reps went from no differentiated competitive collateral to a full, organized enablement system</div>
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div class="cs-body">
+
+        <!-- THE PROBLEM -->
+        <div class="cs-section">
+          <p class="cs-section-title">The Problem</p>
+          <h3>A Strong Product With a Messaging Lag</h3>
+          <p>
+            REN's platform had matured significantly, bringing new capabilities, a sharpened value prop, and real differentiation in the market. But the sales messaging hadn't kept pace. Reps were going into competitive conversations without a clear story, and there was no organized system for finding what collateral did exist.
+          </p>
+          <p>
+            The result: deals were harder to win than they needed to be, and the product's strongest differentiators weren't landing with advisors and prospects.
+          </p>
+        </div>
+
+        <!-- THE APPROACH -->
+        <div class="cs-section">
+          <p class="cs-section-title">The Approach</p>
+          <h3>Listen First. Then Build.</h3>
+          <p>
+            Rather than starting with a competitive matrix, I started with the people closest to deals. I conducted structured discovery sessions with directors across multiple departments, including the Director of Complex Assets, to surface where REN genuinely stood out and where deals were being lost.
+          </p>
+          <p>
+            That internal intelligence became the foundation for an AI-powered external competitive analysis: synthesizing competitor messaging from public sources, identifying positioning gaps, and generating initial battlecard frameworks that I then refined with stakeholder input.
+          </p>
+
+          <div class="process-steps">
+            <div class="step">
+              <p class="step-number">Step 01</p>
+              <p class="step-title">Internal Win/Loss Discovery</p>
+              <p class="step-desc">Interviewed directors across departments to surface real deal dynamics: what resonated, what didn't, and where competitors were winning.</p>
+            </div>
+            <div class="step">
+              <p class="step-number">Step 02</p>
+              <p class="step-title">AI-Powered Competitive Analysis</p>
+              <p class="step-desc">Used AI to synthesize competitor messaging from public sources and generate initial battlecard frameworks, accelerating the research-to-output cycle.</p>
+            </div>
+            <div class="step">
+              <p class="step-number">Step 03</p>
+              <p class="step-title">Messaging Architecture</p>
+              <p class="step-desc">Translated findings into a repositioned narrative with differentiation language reps could actually use in conversation.</p>
+            </div>
+            <div class="step">
+              <p class="step-number">Step 04</p>
+              <p class="step-title">Enablement System Build-Out</p>
+              <p class="step-desc">Built a structured SharePoint system organized by department and situation, so collateral was findable, not just created.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE OUTCOME -->
+        <div class="cs-section">
+          <p class="cs-section-title">The Outcome</p>
+          <h3>From No System to Full Coverage</h3>
+          <ul class="outcomes-list">
+            <li>Reps gained dedicated competitive collateral for the first time: material that spoke directly to how REN stood out against specific competitors.</li>
+            <li>A structured SharePoint enablement hub organized content by department and deal situation, significantly reducing the time reps spent searching for the right asset.</li>
+            <li>Win rates in competitive deals improved directionally following the repositioning and battlecard rollout.</li>
+            <li>Executive stakeholders across departments were aligned on a consistent differentiation narrative, reducing messaging drift across the org.</li>
+          </ul>
+        </div>
+
+        <!-- SKILLS DEMONSTRATED -->
+        <div class="cs-section">
+          <p class="cs-section-title">Skills Demonstrated</p>
+          <div class="skills-tags">
+            <span class="tag">Competitive Intelligence</span>
+            <span class="tag">Positioning & Messaging</span>
+            <span class="tag">Sales Enablement</span>
+            <span class="tag">AI-Powered Research</span>
+            <span class="tag">Stakeholder Interviews</span>
+            <span class="tag">Cross-functional Alignment</span>
+            <span class="tag alt">Win/Loss Analysis</span>
+            <span class="tag alt">Battlecard Development</span>
+            <span class="tag alt">Content Architecture</span>
+          </div>
+        </div>
+
+      </div><!-- /cs-body -->
+    </div><!-- /case-study -->
+
+    <!-- DELIVERABLE -->
+    <div class="deliverable">
+      <p class="section-label" style="margin-top: 0;">Sample Deliverable</p>
+
+      <div class="deliverable-intro">
+        <h3>The Artifact: Competitive One-Pager</h3>
+        <p>One output of the repositioning project was a suite of sales collateral built around REN's core differentiators. This one-pager was designed for advisors comparing DAF providers, translating complex product strengths into clear, decision-ready language.</p>
+      </div>
+
+      <div class="deliverable-frame">
+        <iframe
+          src="https://drive.google.com/file/d/13xv80QNlJKy9LwlVCn8zzYs8h-ytg-SG/preview"
+          width="100%"
+          height="680"
+          style="display: block; border: none;"
+          allow="autoplay">
+        </iframe>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>Built by <strong>Jeremy Brundage</strong> &nbsp;·&nbsp; Product Marketing Manager &nbsp;·&nbsp; Atlanta, GA</p>
+  </footer>
+
+</body>
+</html>
